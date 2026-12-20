@@ -2,15 +2,25 @@
 
 [![tests](https://github.com/vaibhavshiroorkar/paysentry/actions/workflows/ci.yml/badge.svg)](https://github.com/vaibhavshiroorkar/paysentry/actions/workflows/ci.yml)
 
-PaySentry takes card payments for merchants and records every paisa in a double-entry ledger.
-It charges each card exactly once. Clients retry. Two copies of a request arrive at the same moment. A gateway times out and nobody knows if it charged. PaySentry handles each of these, and each one has a test that runs against a real Postgres.
+What happens if a checkout times out and the customer tries again?
 
-Live demo: [paysentry-demo.onrender.com](https://paysentry-demo.onrender.com).
-It uses test cards only. Payments go to mock gateways, or to Stripe in test mode when the server has a Stripe test key. It runs on Render's free plan, so the first request after a quiet spell takes about a minute to wake the server.
+PaySentry is a Python card payments API built with FastAPI, PostgreSQL and Redis.
+It uses idempotency keys to recognize retries and a double-entry ledger to record where the money went.
 
-![The test console after a capture, a refund and a ledger check](docs/screenshots/demo.png)
+**[Try the payment console](https://paysentry-demo.onrender.com/)** with a test card. No real money moves.
+The server can take a minute to start.
 
-Python, FastAPI, Postgres (plain SQL through asyncpg) and Redis.
+1. Authorize INR 500. Choose **Replay request** and check that the payment ID stays the same.
+2. Capture INR 400 and refund INR 150. The merchant balance should be INR 250.
+3. Choose **Verify ledger**. Each transfer should have two entries that cancel out.
+
+![PaySentry console walkthrough with sample responses showing a retry, capture, refund and ledger check](docs/screenshots/replay.gif)
+
+The walkthrough uses sample responses. The live console uses simulated gateways or Stripe in test mode.
+[View the final screen](docs/screenshots/demo.png) or [read the test for this flow](tests/test_demo.py).
+
+**Try a change in your fork.** In the demo lifecycle test, replay the original authorization after the refund.
+Check that the merchant still has INR 250 and the ledger still has four entries. [Run the tests](#run-the-tests).
 
 ## Run it
 
