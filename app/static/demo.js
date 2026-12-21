@@ -9,6 +9,7 @@ const PENDING = ["processing", "capture_pending", "void_pending"];
 let snapshot = null;
 let busy = false;
 let verified = false;
+let replayed = false;
 let pendingTimer = null;
 let expiresAt = null;
 const events = [];
@@ -78,14 +79,17 @@ function paymentStatus(payment) {
 }
 
 function nextStep(payment, entries) {
-  if (!payment) return "Authorize places a hold on the card. No money moves until capture.";
+  if (!payment) return "Authorization holds funds on the test card. No real money moves.";
   const status = payment.status;
   if (PENDING.includes(status) || paymentStatus(payment)[0] === "Refund pending") {
     return "The gateway has not confirmed yet. This page checks again every few seconds.";
   }
   if (status === "failed") return `The gateway refused: ${payment.failure_reason || "no reason given"}. Start over to try again.`;
-  if (status === "authorized") return "Replay the request to see it return the same payment, or capture INR 400.00 of the INR 500.00 hold.";
-  if (status === "captured" && payment.amount_refunded === 0) return "Refund INR 150.00. The refund gets its own entries; the capture is never edited.";
+  if (status === "authorized") {
+    return replayed ? "Capture INR 400.00 to release the rest of the hold."
+      : "Replay the request to check that the payment ID stays the same, or go straight to capture.";
+  }
+  if (status === "captured" && payment.amount_refunded === 0) return "Refund INR 150.00. The refund adds two entries and leaves the capture intact.";
   if (!verified && entries.length) return "Verify the ledger to check every balance against its entries.";
   return "Done. Start over to run it again.";
 }
@@ -156,7 +160,8 @@ function render() {
     button.setAttribute("aria-busy", busy ? "true" : "false");
   }
   // The primary style follows the next useful step.
-  const next = ["create", "capture", "refund", "check"].find((action) => enabled[action] && !(action === "check" && verified));
+  const next = enabled.capture && !replayed ? "retry"
+    : ["create", "capture", "refund", "check"].find((action) => enabled[action] && !(action === "check" && verified));
   for (const button of buttons) button.classList.toggle("action--primary", button.dataset.action === next);
 
   byId("session-status").textContent = !snapshot ? "No session"
@@ -222,7 +227,7 @@ async function refreshPending() {
 
 function focusNext() {
   const target = buttons.find((button) => button.classList.contains("action--primary") && !button.disabled)
-    || buttons.find((button) => !button.disabled);
+    || buttons.find((button) => button.dataset.action !== "reset" && !button.disabled);
   target?.focus();
 }
 
@@ -253,6 +258,8 @@ async function act(action) {
       response = await request(path, method);
     }
     logEvent(action, method, path, response.status, response.body);
+    if (action === "create" || action === "reset") replayed = false;
+    if (action === "retry" && response.body.replayed) replayed = true;
     if (action === "reset") {
       snapshot = null;
       expiresAt = null;

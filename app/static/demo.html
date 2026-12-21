@@ -13,52 +13,94 @@
   <meta property="og:image:alt" content="A test capture and refund with matching debits and credits">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/demo-assets/demo.css?v=3">
-  <script src="/demo-assets/demo.js?v=3" defer></script>
+  <link rel="stylesheet" href="/demo-assets/demo.css?v=4">
+  <script src="/demo-assets/demo.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#payment">Skip to the payment</a>
-  <div class="test-strip">Test mode. Test card only, no real money.</div>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/">PaySentry</a>
-      <span class="env">Test</span>
-      <span id="session-status" class="session-status">No session</span>
-      <nav class="topbar-links" aria-label="Project">
+      <a class="brand" href="/">
+        <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+          <path fill="currentColor" d="M2 2h16a10 10 0 0 1 0 20h-5l3-7h2a3 3 0 0 0 0-6H2z"/>
+          <path fill="#16ad88" d="M2 12h11L6 30H2z"/>
+        </svg>PaySentry
+      </a>
+      <nav aria-label="Project">
         <a href="/docs" target="_blank" rel="noopener noreferrer">API reference</a>
-        <a href="https://github.com/vaibhavshiroorkar/paysentry" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/vaibhavshiroorkar/paysentry" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main class="console">
-    <div id="notice" class="notice" role="status" aria-live="polite"></div>
-    <div id="alert" class="notice notice--error" role="alert"></div>
-
-    <section id="payment" class="payment" aria-labelledby="payment-title" tabindex="-1">
-      <p class="crumb">Payments <span aria-hidden="true">/</span> <span id="crumb-id">New payment</span>
-        <button type="button" id="copy-id" class="link-button" hidden>Copy ID</button></p>
-      <div class="payment-head">
-        <div>
-          <h1 id="payment-title"><span id="payment-amount">INR 500.00</span> <span id="payment-status" class="status status--draft">Not created</span></h1>
-          <p class="payment-meta"><span>Visa ending 4242</span><span>Manual capture</span><span>Order PS-001</span><span id="payment-gateway" hidden></span></p>
+    <div class="heading">
+      <h1>Payment console</h1>
+      <span class="env">Test mode</span>
+      <span id="session-status">No session</span>
+      <button type="button" data-action="reset" disabled>Start over</button>
+    </div>
+    <div class="workspace">
+      <section id="payment" aria-labelledby="payment-title" tabindex="-1">
+        <div class="card">
+          <svg class="engraving" viewBox="0 0 180 200" aria-hidden="true">
+            <defs><path id="wave" d="M20 230C-20 18 235 210 105 -35"/></defs>
+            <use href="#wave" x="0" transform="rotate(0 100 100)"/>
+            <use href="#wave" x="5" transform="rotate(1.25 100 100)"/>
+            <use href="#wave" x="10" transform="rotate(2.5 100 100)"/>
+            <use href="#wave" x="15" transform="rotate(3.75 100 100)"/>
+            <use href="#wave" x="20" transform="rotate(5 100 100)"/>
+            <use href="#wave" x="25" transform="rotate(6.25 100 100)"/>
+            <use href="#wave" x="30" transform="rotate(7.5 100 100)"/>
+            <use href="#wave" x="35" transform="rotate(8.75 100 100)"/>
+            <use href="#wave" x="40" transform="rotate(10 100 100)"/>
+            <use href="#wave" x="45" transform="rotate(11.25 100 100)"/>
+            <use href="#wave" x="50" transform="rotate(12.5 100 100)"/>
+            <use href="#wave" x="55" transform="rotate(13.75 100 100)"/>
+            <use href="#wave" x="60" transform="rotate(15 100 100)"/>
+            <use href="#wave" x="65" transform="rotate(16.25 100 100)"/>
+            <use href="#wave" x="70" transform="rotate(17.5 100 100)"/>
+            <use href="#wave" x="75" transform="rotate(18.75 100 100)"/>
+            <use href="#wave" x="80" transform="rotate(20 100 100)"/>
+            <use href="#wave" x="85" transform="rotate(21.25 100 100)"/>
+            <use href="#wave" x="90" transform="rotate(22.5 100 100)"/>
+            <use href="#wave" x="95" transform="rotate(23.75 100 100)"/>
+            <use href="#wave" x="100" transform="rotate(25 100 100)"/>
+            <use href="#wave" x="105" transform="rotate(26.25 100 100)"/>
+            <use href="#wave" x="110" transform="rotate(27.5 100 100)"/>
+            <use href="#wave" x="115" transform="rotate(28.75 100 100)"/>
+          </svg>
+          <div class="row">
+            <h2 id="payment-title">Order PS-001</h2>
+            <span id="payment-status" class="status status--draft">Not created</span>
+          </div>
+          <p id="payment-amount">INR 500.00</p>
+          <div class="card-meta">
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="1" y="1" width="22" height="16" rx="3"/><path d="M1 6h22M5 12h4"/>
+            </svg>
+            Visa ending 4242 <span>Manual capture</span>
+          </div>
         </div>
-      </div>
+        <div class="identity">
+          <span id="crumb-id">New payment</span>
+          <button type="button" id="copy-id" hidden>Copy ID</button>
+          <span id="payment-gateway" hidden></span>
+        </div>
+        <div class="actions" role="group" aria-label="Payment actions">
+          <button type="button" class="action action--primary" data-action="create">Authorize <span>INR 500.00</span></button>
+          <button type="button" class="action" data-action="retry">Replay request</button>
+          <button type="button" class="action" data-action="capture">Capture <span>INR 400.00</span></button>
+          <button type="button" class="action" data-action="refund">Refund <span>INR 150.00</span></button>
+          <button type="button" class="action" data-action="check">Verify ledger</button>
+        </div>
+        <p id="next-step">Authorization holds funds on the test card. No real money moves.</p>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="alert" role="alert"></div>
+      </section>
 
-      <div class="actions" role="group" aria-label="Payment actions">
-        <button type="button" class="action action--primary" data-action="create">Authorize INR 500.00</button>
-        <button type="button" class="action" data-action="retry">Replay request</button>
-        <button type="button" class="action" data-action="capture">Capture INR 400.00</button>
-        <button type="button" class="action" data-action="refund">Refund INR 150.00</button>
-        <button type="button" class="action" data-action="check">Verify ledger</button>
-        <button type="button" class="action action--quiet" data-action="reset">Start over</button>
-      </div>
-      <p id="next-step" class="next-step">Authorize places a hold on the card. No money moves until capture.</p>
-    </section>
-
-    <div class="panels">
-      <section class="panel" aria-labelledby="ledger-title">
-        <div class="panel-head">
+      <section class="ledger" aria-labelledby="ledger-title">
+        <div class="row">
           <h2 id="ledger-title">Ledger</h2>
           <span id="ledger-status" class="status status--draft">Empty</span>
         </div>
@@ -67,7 +109,10 @@
           <div><dt>Captured</dt><dd id="captured">INR 0.00</dd></div>
           <div><dt>Refunded</dt><dd id="refunded">INR 0.00</dd></div>
         </dl>
-        <p id="empty-ledger" class="empty">No entries. An authorization only holds funds; the first entries appear on capture.</p>
+        <p id="empty-ledger" class="empty"><svg width="44" height="38" viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M22 7Q13 2 2 5v27q10-3 20 2 10-5 20-2V5Q31 2 22 7v27M7 12l10 1m-10 5 10 1m-10 5 6 .6M27 13l10-1m-10 7 10-1m-10 7 6-.6"/>
+          </svg>
+          <strong>No entries yet</strong>Capture a payment to see the debit and credit.</p>
         <div id="ledger-table-wrap" class="table-wrap" hidden>
           <table>
             <caption class="visually-hidden">Ledger entries for this session</caption>
@@ -83,39 +128,42 @@
           <li><span>Captured and refunded totals match the postings</span><span id="check-payments" class="check">Not run</span></li>
         </ul>
       </section>
-
-      <section class="panel" aria-labelledby="activity-title">
-        <div class="panel-head">
-          <h2 id="activity-title">Requests</h2>
-          <span id="request-count" class="muted">None yet</span>
-        </div>
-        <p id="empty-activity" class="empty">Each request you send to the payment engine shows here, newest first.</p>
-        <ol id="activity" class="activity" hidden></ol>
-        <details id="response-details" hidden>
-          <summary>Last response body</summary>
-          <pre id="response-json" tabindex="0"></pre>
-        </details>
-      </section>
     </div>
 
-    <section class="about" aria-label="About this console">
-      <div>
-        <h2>What runs here</h2>
-        <p>The same payment code, Postgres transactions and Redis limits as the API. Payments go to Stripe in
-          test mode when the server has a test key, and to a simulated gateway otherwise. Your browser gets its own
-          demo session and never sees a merchant or administrator key.</p>
+    <section class="panel" aria-labelledby="activity-title">
+      <div class="row">
+        <h2 id="activity-title">Request log</h2>
+        <span id="request-count" class="muted">None yet</span>
       </div>
-      <div>
-        <h2>Why the replay matters</h2>
-        <p>If a response gets lost, the client sends the request again. Each operation carries a fixed request
-          key, so the repeat returns the stored result and the card is charged once.</p>
-      </div>
-      <div>
-        <h2>Sessions</h2>
-        <p>A session lasts an hour. The free server sleeps after 15 idle minutes, and waking it ends every
-          session, so you may need to start over.</p>
-      </div>
+      <p id="empty-activity" class="empty">Authorize the test payment to see the first API request.</p>
+      <ol id="activity" class="activity" hidden></ol>
+      <details id="response-details" hidden>
+        <summary>Last response body</summary>
+        <pre id="response-json" tabindex="0"></pre>
+      </details>
     </section>
+
+    <details class="guide">
+      <summary>How the test console works</summary>
+      <section class="about" aria-label="About this console">
+        <div>
+          <h2>What runs here</h2>
+          <p>The same payment code, Postgres transactions and Redis limits as the API. Payments go to Stripe in
+            test mode when the server has a test key, and to a simulated gateway otherwise. Your browser gets its own
+            demo session and never sees a merchant or administrator key.</p>
+        </div>
+        <div>
+          <h2>Why the replay matters</h2>
+          <p>If a response gets lost, the client sends the request again. Each operation carries a fixed request
+            key, so the repeat returns the stored result and the card is charged once.</p>
+        </div>
+        <div>
+          <h2>Sessions</h2>
+          <p>A session lasts an hour. The free server sleeps after 15 idle minutes, and waking it ends every
+            session, so you may need to start over.</p>
+        </div>
+      </section>
+    </details>
   </main>
 
   <noscript><p class="console">This console needs JavaScript. The <a href="/docs">API reference</a> works without it.</p></noscript>
